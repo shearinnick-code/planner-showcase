@@ -2,9 +2,24 @@
 
 A weekly planner I built for my household. It runs in the browser and installs on a phone like an app. Each person plans their own week, and the household sees only what each person chooses to show.
 
-This repo is a design write-up. The application code is private because it handles real family data. Everything here is explanation and screenshots, with no code, credentials or real data.
+This repo is a design write-up. The application code is private because it handles real family data. Everything here is explanation and demo screenshots, with no code, credentials or real data.
 
 **Live stack:** Next.js 15 (App Router) · React 19 · TypeScript · Supabase (Postgres, Row Level Security, Realtime, Auth) · Google Calendar API · Web Push · WebAuthn passkeys · Vercel
+
+## Screenshots
+
+From a demo build with invented people and made-up events. No real family data appears here.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/family.png" alt="Family day view with one lane per person; another member's block shows only as Busy"><br><b>Family day.</b> A lane per person. Solid is shared, dashed is busy, dotted is private.</td>
+<td width="50%" valign="top"><img src="docs/week.png" alt="Personal week view with colour-coded blocks"><br><b>My week.</b> Blocks coloured by role, with tasks assigned to you on top.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/list.png" alt="Closed to-do list with six numbered items of ten"><br><b>Closed list.</b> At most ten, numbered and reorderable.</td>
+<td width="50%" valign="top"><img src="docs/project.png" alt="Shared project with budget, planned and spent amounts"><br><b>Shared project.</b> Sections, costs and a budget.</td>
+</tr>
+</table>
 
 ## What it does
 
@@ -120,10 +135,6 @@ Row Level Security scopes each person to their own rows. Server routes that need
 - Each schema change is a dated SQL migration. It is written to be safe to re-run, with a note where it cannot be.
 - Before shipping a data-integrity change I test it against throwaway users in the live database, including the failure cases, then delete them. For the Closed list that meant proving the cap, the lock, the reorder function and that other people's rows stay untouched.
 - Fixes start by finding the actual cause. The sign-in problem looked like "links expire". The causes were scanners consuming links and a two-per-hour sender limit, and the fix addressed both.
-
-## Screenshots
-
-Coming next, taken from a demo with invented people and made-up events. No real family data will appear in this repo.
 
 ## Contact
 
